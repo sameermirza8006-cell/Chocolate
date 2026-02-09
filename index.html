@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Sweetheart ❤️</title>
+    <style>
+        /* Cute Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Pacifico&display=swap');
+
+        body {
+            /* Premium Polka Dot Background */
+            background-color: #fff5e6;
+            background-image: radial-gradient(#f8c8d6 2px, transparent 2px), radial-gradient(#f8c8d6 2px, #fff5e6 2px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Nunito', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Card Style */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            width: 88%;
+            max-width: 360px;
+            padding: 25px 20px;
+            border-radius: 30px;
+            text-align: center;
+            border: 4px solid #f8c8d6;
+            box-shadow: 0 20px 40px rgba(93, 64, 55, 0.2);
+            position: relative;
+            animation: floatCard 3s ease-in-out infinite;
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #ad1457;
+            font-size: 26px;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 0 #fff;
+        }
+
+        p {
+            color: #5d4037;
+            font-size: 17px;
+            line-height: 1.4;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        /* Pulse Button */
+        .btn {
+            background: linear-gradient(to right, #d81b60, #ad1457);
+            color: white;
+            border: none;
+            padding: 16px;
+            width: 100%;
+            font-size: 19px;
+            font-family: 'Nunito', sans-serif;
+            border-radius: 50px;
+            font-weight: 900;
+            box-shadow: 0 8px 20px rgba(173, 20, 87, 0.3);
+            cursor: pointer;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .btn:active { transform: scale(0.96); background: #880e4f; }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.05); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.05); }
+            60% { transform: scale(1); }
+        }
+
+        /* List Styling */
+        .choco-list { display: flex; flex-direction: column; gap: 12px; }
+        
+        .option {
+            background: #fff;
+            border: 2px solid #f8c8d6;
+            padding: 12px 15px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            transition: 0.2s;
+        }
+        .option:active { background: #ffeef2; border-color: #ad1457; transform: scale(0.98); }
+        
+        .icon-box { font-size: 32px; margin-right: 15px; }
+        .text-box { text-align: left; }
+        .text-box h3 { margin: 0 0 4px 0; font-size: 18px; color: #3e2723; font-weight: 800;}
+        .text-box span { font-size: 13px; color: #ad1457; font-weight: 700; display: block; }
+
+        .highlight { color: #d81b60; font-size: 26px; display: block; margin-top: 10px; }
+
+        /* Hearts Animation */
+        .tap-heart {
+            position: fixed;
+            font-size: 24px;
+            pointer-events: none;
+            z-index: 9999;
+            animation: popUp 0.8s ease-out forwards;
+        }
+
+        @keyframes popUp {
+            0% { transform: scale(0) translateY(0); opacity: 1; }
+            100% { transform: scale(1.5) translateY(-100px) rotate(var(--r)); opacity: 0; }
+        }
+
+        #screen2, #screen3 { display: none; }
+    </style>
+</head>
+<body onclick="spawnHearts(event)">
+
+    <div class="card">
+        
+        <div id="screen1">
+            <h1>Hey Cutie! 🍫✨</h1>
+            <p>“Life me sweetness kam hai?<br>Ruko main abhi fix karta hoon! 😋”</p>
+            <button class="btn" onclick="showScreen2(event)">Tap for Magic 🎁</button>
+        </div>
+
+        <div id="screen2">
+            <h1>Choose Your Fav! 😍</h1>
+            <div class="choco-list">
+                <div class="option" onclick="showScreen3()">
+                    <div class="icon-box">🍫</div>
+                    <div class="text-box"><h3>Dairy Milk</h3><span>Silk si soft tumhari baatein...</span></div>
+                </div>
+                <div class="option" onclick="showScreen3()">
+                    <div class="icon-box">🍟</div>
+                    <div class="text-box"><h3>KitKat</h3><span>Tumhare saath har break special hai!</span></div>
+                </div>
+                <div class="option" onclick="showScreen3()">
+                    <div class="icon-box">🌰</div>
+                    <div class="text-box"><h3>Ferrero Rocher</h3><span>Meri premium life ki premium queen 👑</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen3">
+            <h1>Awwwhhh! 💖</h1>
+            <p>
+                “Chocolate toh bas bahana hai...<br>
+                Asli sweet dish toh<br>
+                <span class="highlight">TUM HO! 🍬😍</span>”
+            </p>
+            <button class="btn" onclick="openInsta()">Send Big Kiss 😘</button>
+        </div>
+
+    </div>
+
+    <script>
+        function showScreen2(e) {
+            e.stopPropagation();
+            spawnHearts(e);
+            document.getElementById('screen1').style.display = 'none';
+            document.getElementById('screen2').style.display = 'block';
+        }
+
+        function showScreen3() {
+            document.getElementById('screen2').style.display = 'none';
+            document.getElementById('screen3').style.display = 'block';
+        }
+
+        // Ye function direct Instagram kholega
+        function openInsta() {
+            window.location.href = "https://www.instagram.com/reel/DUYgtk9AHRg/?igsh=MTFhejlzbXVpajRlag==";
+        }
+
+        // Heart Animation Logic
+        function spawnHearts(e) {
+            let x = e.clientX;
+            let y = e.clientY;
+            for(let i=0; i<5; i++) {
+                let heart = document.createElement('div');
+                heart.classList.add('tap-heart');
+                heart.innerText = ['❤️', '💖', '💕', '💝'][Math.floor(Math.random() * 4)];
+                let offsetX = (Math.random() - 0.5) * 50;
+                let offsetY = (Math.random() - 0.5) * 50;
+                let rotation = (Math.random() - 0.5) * 60;
+                heart.style.left = (x + offsetX) + 'px';
+                heart.style.top = (y + offsetY) + 'px';
+                heart.style.setProperty('--r', rotation + 'deg');
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 800);
+            }
+        }
+    </script>
+</body>
+</html>
